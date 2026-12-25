@@ -61,6 +61,7 @@ Pengaturan opsional (bukan rahasia) bisa diisi di tab **Variables** pada halaman
 
 Setelah itu workflow jalan sendiri tiap 30 menit. Di setiap run, buka ringkasannya untuk melihat hasilnya:
 
+- **Secret Oracle belum diisi**: run hijau tapi belum mencoba apa pun. Isi secret di Langkah 4.
 - **Kapasitas belum tersedia**: normal, akan dicoba lagi otomatis.
 - **Run berwarna merah**: ada masalah selain kapasitas (biasanya secret salah). Baca pesan error-nya, perbaiki secret, lalu jalankan ulang.
 - **Berhasil**: muncul issue baru berisi IP server, dan workflow mati sendiri. Login dengan `ssh -i ~/.ssh/oracle_batam ubuntu@<IP>`.
