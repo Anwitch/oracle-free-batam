@@ -109,7 +109,22 @@ def write_result(lines):
         summary(line)
 
 
+REQUIRED = (
+    "OCI_USER_OCID",
+    "OCI_TENANCY_OCID",
+    "OCI_FINGERPRINT",
+    "OCI_PRIVATE_KEY",
+    "OCI_SUBNET_OCID",
+    "OCI_SSH_PUBLIC_KEY",
+)
+
+
 def main():
+    if not any(os.environ.get(n, "").strip() for n in REQUIRED):
+        summary("Secret Oracle belum diisi, jadi belum ada yang dicoba. Lihat README.")
+        set_output("result", "unconfigured")
+        return
+
     config = {
         "user": env("OCI_USER_OCID"),
         "tenancy": env("OCI_TENANCY_OCID"),
