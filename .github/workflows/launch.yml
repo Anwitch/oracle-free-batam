@@ -2,8 +2,8 @@ name: Ambil Oracle Free (Batam)
 
 on:
   schedule:
-    # Tiap 30 menit, di menit 13 dan 43 (menit :00/:30 sering ditunda atau dilewati GitHub). Repo privat punya kuota 2.000 menit Actions/bulan,
-    # dan satu run sekitar 1 menit, jadi jadwal ini memakai kira-kira 1.440 menit/bulan.
+    # Tiap 30 menit, di menit 13 dan 43 (menit :00/:30 sering ditunda atau dilewati GitHub).
+    # Repo ini publik, jadi menit Actions tidak dibatasi.
     - cron: "13,43 * * * *"
   workflow_dispatch:
 

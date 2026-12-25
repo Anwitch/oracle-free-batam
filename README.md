@@ -68,8 +68,10 @@ Setelah itu workflow jalan sendiri tiap 30 menit. Di setiap run, buka ringkasann
 
 Kalau di compartment sudah ada instance A1 yang hidup, skrip tidak akan membuat yang baru dan langsung mematikan workflow.
 
-## Catatan kuota GitHub Actions
+## Catatan GitHub Actions
 
-Repo privat di akun GitHub gratis dapat 2.000 menit Actions per bulan. Satu run sekitar 1 menit, jadi jadwal tiap 30 menit memakai sekitar 1.440 menit per bulan. Kalau ingin lebih sering, ubah baris `cron` di `.github/workflows/launch.yml`, tapi perhatikan kuotanya.
+Repo ini dibuat publik karena GitHub tidak menjalankan jadwal (cron) di repo privat pada akun gratis. Secret tetap tersembunyi, tapi kode, log run, dan issue hasilnya bisa dilihat siapa pun. Di repo publik, menit Actions tidak dibatasi.
+
+GitHub mematikan jadwal di repo publik yang tidak ada commit selama 60 hari. Kalau sampai selama itu server belum didapat, buat commit kecil apa saja supaya jadwalnya tetap hidup.
 
 Untuk mengaktifkan lagi workflow setelah mati: tab **Actions** > pilih workflow > **Enable workflow**.
