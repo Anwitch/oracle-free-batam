@@ -1,0 +1,63 @@
+name: Ambil Oracle Free (Batam)
+
+on:
+  schedule:
+    # Tiap 30 menit. Repo privat punya kuota 2.000 menit Actions/bulan,
+    # dan satu run sekitar 1 menit, jadi jadwal ini memakai kira-kira 1.440 menit/bulan.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # untuk mematikan workflow ini setelah berhasil
+  issues: write    # untuk membuat issue berisi hasilnya
+
+concurrency:
+  group: oracle-launch
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Coba buat instance
+        id: launch
+        env:
+          OCI_USER_OCID: ${{ secrets.OCI_USER_OCID }}
+          OCI_TENANCY_OCID: ${{ secrets.OCI_TENANCY_OCID }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_PRIVATE_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+          OCI_KEY_PASSPHRASE: ${{ secrets.OCI_KEY_PASSPHRASE }}
+          OCI_REGION: ${{ secrets.OCI_REGION }}
+          OCI_COMPARTMENT_OCID: ${{ secrets.OCI_COMPARTMENT_OCID }}
+          OCI_SUBNET_OCID: ${{ secrets.OCI_SUBNET_OCID }}
+          OCI_IMAGE_OCID: ${{ secrets.OCI_IMAGE_OCID }}
+          OCI_SSH_PUBLIC_KEY: ${{ secrets.OCI_SSH_PUBLIC_KEY }}
+          # Opsional, atur di Settings > Secrets and variables > Actions > Variables
+          INSTANCE_NAME: ${{ vars.INSTANCE_NAME }}
+          OCPUS: ${{ vars.OCPUS }}
+          MEMORY_GB: ${{ vars.MEMORY_GB }}
+          BOOT_VOLUME_GB: ${{ vars.BOOT_VOLUME_GB }}
+          UBUNTU_VERSION: ${{ vars.UBUNTU_VERSION }}
+        run: python launch.py
+
+      - name: Buat issue dan matikan workflow
+        if: steps.launch.outputs.result == 'created' || steps.launch.outputs.result == 'exists'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$REPO/issues" \
+            -f title="Oracle Free Batam: instance siap (${{ steps.launch.outputs.result }})" \
+            -F body=@result.md
+          gh api -X PUT "repos/$REPO/actions/workflows/launch.yml/disable"
