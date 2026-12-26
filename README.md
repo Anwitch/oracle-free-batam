@@ -27,7 +27,7 @@ Kamu tidak perlu mengubah kode sama sekali. Cukup salin repo ini, isi secret, la
 
 ## Langkah 1: Salin repo ini
 
-Klik tombol **Use this template** > **Create a new repository** di halaman repo ini. Beri nama bebas, misalnya `oracle-free-batam`.
+Klik tombol **Use this template** > **Create a new repository** di halaman repo ini, lalu beri nama bebas, misalnya `oracle-free-batam`. Kalau tombol itu tidak ada, klik **Fork** saja. Di repo hasil fork, buka tab **Actions** dan klik tombol untuk mengizinkan workflow berjalan.
 
 Pilih **Public** supaya menit GitHub Actions tidak dibatasi. Secret Oracle tetap tersembunyi walau repo publik, tapi log run dan issue hasilnya (termasuk IP server) bisa dilihat orang. Kalau memilih Private, akun GitHub gratis hanya dapat 2.000 menit Actions per bulan, cukup untuk sekitar 1 run tiap 30 menit.
 
