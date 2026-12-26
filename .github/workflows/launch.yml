@@ -1,10 +1,8 @@
 name: Ambil Oracle Free (Batam)
 
 on:
-  schedule:
-    # Tiap 30 menit, di menit 13 dan 43 (menit :00/:30 sering ditunda atau dilewati GitHub).
-    # Repo ini publik, jadi menit Actions tidak dibatasi.
-    - cron: "13,43 * * * *"
+  # Dipicu dari luar (cron-job.org) lewat API workflow_dispatch, atau manual dari tab Actions.
+  # Jadwal bawaan GitHub sengaja tidak dipakai karena sering telat atau tidak jalan.
   workflow_dispatch:
 
 permissions:
